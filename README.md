@@ -1,161 +1,160 @@
-# HackerRank Orchestrate
+# 🚀 Multi-Modal Evidence Review
+> ⚡ Built in 24 hours during HackerRank Orchestrate 2026.
 
-Starter repository for the **HackerRank Orchestrate** 24-hour hackathon.
+An AI-powered evidence review system developed for the **HackerRank Orchestrate 2026** hackathon. This project automates claim verification by combining computer vision, image quality assessment, natural language understanding, and rule-based decision making.
 
-Build a system that verifies visual evidence for damage claims across three object types: **cars**, **laptops**, and **packages**.
-
-Your system will receive claim conversations, one or more submitted images, user claim history, and minimum evidence requirements. It must decide whether the submitted images support the claim, contradict it, or do not provide enough information.
-
-Read [`problem_statement.md`](./problem_statement.md) for the full task spec, input/output schema, and allowed values.
 
 ---
 
-## Contents
+## 📌 Problem Statement
 
-1. [Repository layout](#repository-layout)
-2. [What you need to build](#what-you-need-to-build)
-3. [Where your code goes](#where-your-code-goes)
-4. [Quickstart](#quickstart)
-5. [Evaluation](#evaluation)
-6. [Chat transcript logging](#chat-transcript-logging)
-7. [Submission](#submission)
-8. [Judge interview](#judge-interview)
+Manual claim verification is time-consuming, inconsistent, and difficult to scale. This project uses a multi-agent AI pipeline to analyze submitted evidence, verify claims, and generate structured decisions with minimal human intervention.
 
 ---
 
-## Repository layout
+## ✨ Features
 
-```text
-.
-├── AGENTS.md                         # Rules for AI coding tools + transcript logging
-├── problem_statement.md              # Full task description and I/O schema
-├── README.md                         # You are here
-├── code/                             # Build your solution here
-│   ├── main.py                       # Suggested terminal entry point
-│   └── evaluation/
-│       └── main.py                   # Suggested evaluation entry point
-└── dataset/
-    ├── sample_claims.csv             # Inputs + expected outputs for development
-    ├── claims.csv                    # Inputs only; run your system on these rows
-    ├── user_history.csv              # Historical claim counts and risk context
-    ├── evidence_requirements.csv     # Minimum image evidence requirements
-    └── images/
-        ├── sample/                   # Images referenced by sample_claims.csv
-        └── test/                     # Images referenced by claims.csv
+- 📷 Image Quality Assessment
+- 👁️ Vision-based Image Analysis
+- 💬 Claim Parsing using LLM
+- 📄 Evidence Requirement Validation
+- 📊 User History Verification
+- 🤖 Rule-Based Decision Engine
+- 📝 CSV Report Generation
+
+---
+
+## 🏗️ System Architecture
+
+```
+Claim CSV
+    │
+    ▼
+Image Quality Agent
+    │
+    ▼
+Vision Agent (Gemini)
+    │
+    ▼
+Claim Parser
+    │
+    ▼
+Evidence Validator
+    │
+    ▼
+History Validator
+    │
+    ▼
+Decision Engine
+    │
+    ▼
+CSV Output
 ```
 
 ---
 
-## What you need to build
+## 🛠️ Tech Stack
 
-A system that, for each row in `dataset/claims.csv`, produces one row in `output.csv`.
-
-Input fields:
-
-| Column | Meaning |
-|---|---|
-| `user_id` | User submitting the claim; use this to look up `dataset/user_history.csv` |
-| `image_paths` | One or more submitted image paths, separated by semicolons |
-| `user_claim` | Chat transcript describing the issue |
-| `claim_object` | `car`, `laptop`, or `package` |
-
-Required output fields:
-
-| Column | Meaning |
-|---|---|
-| `evidence_standard_met` | Whether the image set is sufficient to evaluate the claim |
-| `evidence_standard_met_reason` | Short reason for the evidence decision |
-| `risk_flags` | Semicolon-separated risk flags, or `none` |
-| `issue_type` | Visible issue type |
-| `object_part` | Relevant object part |
-| `claim_status` | `supported`, `contradicted`, or `not_enough_information` |
-| `claim_status_justification` | Concise explanation grounded in the image evidence |
-| `supporting_image_ids` | Image IDs supporting the decision, or `none` |
-| `valid_image` | Whether the image set is usable for automated review |
-| `severity` | `none`, `low`, `medium`, `high`, or `unknown` |
-
-Hard requirements:
-
-- Must read the provided CSV files and local images.
-- Must produce `output.csv` with the exact schema in `problem_statement.md`.
-- Must include an evaluation workflow
-- Must avoid hardcoded test labels or file-specific answers.
-
-Beyond that you are free to bring your own approach: VLMs, LLMs, structured prompting, rule layers, batching, caching, evaluation pipelines, model comparison, or anything else.
+- Python
+- Google Gemini 2.5 Flash API
+- OpenCV
+- Pillow
+- python-dotenv
+- CSV Processing
 
 ---
 
-## Where your code goes
+## 📂 Project Structure
 
-All of your work belongs in [`code/`](./code/). The repo ships with empty starter files that you can grow into your full solution.
-
-Suggested conventions:
-
-- Put your main runnable solution in `code/main.py`, or document your own entry point clearly.
-- Put evaluation code under `code/evaluation/` or an `evaluation/` folder included in your final `code.zip`.
-- Write final predictions to `output.csv`.
+```
+.
+├── code/
+│   ├── main.py
+│   ├── vision_agent.py
+│   ├── image_quality.py
+│   ├── claim_parser.py
+│   ├── decision_engine.py
+│   ├── config.py
+│   └── ...
+│
+├── dataset/
+│   ├── claims.csv
+│   ├── user_history.csv
+│   ├── evidence_requirements.csv
+│   └── images/
+│
+├── README.md
+├── requirements.txt
+└── .env.example
+```
 
 ---
 
-## Quickstart
+## ⚙️ Setup
 
-Clone this repository:
+### Clone the repository
 
 ```bash
-git clone git@github.com:interviewstreet/hackerrank-orchestrate-june26.git
-cd hackerrank-orchestrate-june26
+git clone https://github.com/K-Kathiresan/multi-modal-evidence-review.git
 ```
 
-You are free to use any language or runtime. Python, JavaScript, and TypeScript are all reasonable choices.
+### Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Configure API Key
+
+Create a `.env` file in the project root.
+
+```env
+GEMINI_API_KEY=YOUR_API_KEY
+```
 
 ---
 
-## Evaluation
+## ▶️ Run
 
-The evaluation report should include:
-
-- metrics on `dataset/sample_claims.csv`
-- at least two strategies, prompts, or model configurations compared
-- the final strategy used for `output.csv`
-- operational analysis covering model calls, token usage, image usage, approximate cost, runtime, and TPM/RPM considerations
+```bash
+python code/main.py
+```
 
 ---
 
-## Chat transcript logging
+## 📈 Workflow
 
-This repo ships with an `AGENTS.md` that modern AI coding tools may read. It instructs the tool to append conversation turns to a shared log file:
-
-| Platform | Path |
-|---|---|
-| macOS / Linux | `$HOME/hackerrank_orchestrate/log.txt` |
-| Windows | `%USERPROFILE%\hackerrank_orchestrate\log.txt` |
-
-You will upload this log as your chat transcript at submission time. The chat transcript means your conversation with the AI coding tool you used to build the system. It is not the runtime logs, reasoning trace, or conversation history produced by the claim-verification agent you are building.
-
-If you use multiple AI tools, include the relevant conversation logs from all of them in the same transcript file. Separate each tool's section with a clear divider and label it with the tool name.
-
-Never paste secrets into the chat. If secrets are needed, use environment variables.
+1. Read claim details from CSV.
+2. Evaluate uploaded image quality.
+3. Analyze images using Gemini Vision.
+4. Parse claim descriptions.
+5. Verify required evidence.
+6. Check claimant history.
+7. Generate a final decision.
+8. Export results as CSV.
 
 ---
 
-## Submission
+## 🎯 Hackathon
 
-Submit the following files as instructed by HackerRank:
+Built during the **HackerRank Orchestrate 2026** hackathon as an individual participant.
 
-1. **Code zip**: zip your runnable solution, README, prompts/configs, and evaluation folder. Exclude virtualenvs, `node_modules`, build artifacts, and unnecessary generated files.
-2. **Predictions CSV**: your final `output.csv` for all rows in `dataset/claims.csv`.
-3. **Chat transcript**: the `log.txt` from the path in [Chat transcript logging](#chat-transcript-logging).
-
-Before submitting, confirm:
-
-- `output.csv` has one row per row in `dataset/claims.csv`.
-- `output.csv` has the exact required columns in the exact required order.
-- Your evaluation files are included in `code.zip`.
+This project demonstrates rapid AI prototyping, multi-agent orchestration, and automated evidence verification under a 24-hour development timeline.
 
 ---
 
-## Judge interview
+## 👨‍💻 Author
 
-After submission, the AI Judge may ask about your approach, implementation decisions, model usage, evaluation strategy, and how you used AI while building the solution.
+**Kathiresan K**
 
-Be prepared to explain your solution in detail.
+- GitHub: https://github.com/K-Kathiresan
+
+---
+
+## ⭐ Future Improvements
+
+- Web-based dashboard
+- OCR for document verification
+- Explainable AI reasoning
+- Confidence score visualization
+- Database integration
