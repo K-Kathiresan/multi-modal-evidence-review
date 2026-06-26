@@ -1,0 +1,7 @@
+.env
+venv/
+__pycache__/
+*.pyc
+dataset/output.csv
+dataset/output_backup.csv
+.DS_Store
