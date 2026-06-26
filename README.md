@@ -186,7 +186,7 @@ The current implementation serves as a strong proof of concept. Future enhanceme
 **Kathiresan K**
 
 - GitHub: https://github.com/K-Kathiresan
-- LinkedIn: *(Add your LinkedIn profile URL here)*
+- LinkedIn: https://www.linkedin.com/in/kathiresan-k-05047a2b2/
 
 ---
 
